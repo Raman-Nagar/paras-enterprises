@@ -31,14 +31,17 @@ export const businessConfig: BusinessConfig = {
   state: "Madhya Pradesh",
   country: "India",
 
-  // Unverified fields intentionally remain null until confirmed by the owner
+  // Provided by client; remaining unverified fields stay null until confirmed
   fullAddress: null,
-  phone: null,
-  email: null,
-  whatsappNumber: rawWhatsappEnv.length > 0 ? rawWhatsappEnv : null,
+  phone: "+91 8770283974",
+  email: "parasenterprise@gmail.com",
+  whatsappNumber: rawWhatsappEnv.length > 0 ? rawWhatsappEnv : "918770283974",
   googleMapsUrl: null,
   businessHours: null,
-  socialLinks: [],
+  socialLinks: [
+    { label: "Instagram", href: "https://instagram.com" },
+    { label: "Facebook", href: "https://facebook.com" }
+  ],
 
   verifiedBusinessDetails: false,
   identityVerificationStatus: "pending_owner_confirmation",

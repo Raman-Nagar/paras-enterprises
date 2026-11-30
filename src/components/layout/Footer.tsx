@@ -5,6 +5,7 @@ import { materialCategories } from "@/data/categories";
 import { footerNavigation } from "@/data/navigation";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Container } from "@/components/ui/Container";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -143,9 +144,10 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-white/15 px-3 py-1.5 text-xs font-medium text-white/80 hover:border-[#E87532] hover:text-white"
+                    className="inline-flex min-h-10 items-center gap-2 border border-white/15 px-3.5 py-2 text-xs font-medium text-white/85 transition-colors hover:border-[#E87532] hover:text-[#E87532]"
                   >
-                    {social.label}
+                    <SocialIcon platform={social.label} className="h-4 w-4 text-[#E87532]" />
+                    <span>{social.label}</span>
                   </a>
                 ))}
               </div>
@@ -154,7 +156,7 @@ export function Footer() {
             <div className="mt-6">
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center gap-2 border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-[#E87532] hover:bg-[#E87532]"
+                className="inline-flex min-h-11 items-center gap-2 border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-[#E87532] hover:bg-[#E87532] hover:text-[#171B20]"
               >
                 <span>Open Quote Enquiry</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

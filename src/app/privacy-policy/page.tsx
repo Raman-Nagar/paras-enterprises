@@ -43,10 +43,10 @@ export default function PrivacyPolicyPage() {
 
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#20252B]">
-                2. Enquiry Details Are Not Transmitted in Preview Mode
+                2. Enquiry Details & No Server Database
               </h2>
               <p className="mt-2">
-                This website runs as a static client preview with no backend database or form-submission server. Information entered in the Quotation Request form is validated and formatted strictly inside your browser to generate a copyable summary. No customer data is stored on or transmitted to a server by this website.
+                This website runs without a backend database or server-side form storage. Information entered in the Quotation Request form is validated and formatted inside your browser so you can review, copy, or send it directly via WhatsApp. No customer data is stored on a backend server by this website.
               </p>
             </div>
 

@@ -22,10 +22,10 @@ Multiple distinct entities share the **Paras Enterprises** name in Indore. Confi
 
 ## 2. Pre-Launch Owner Confirmation Checklist
 
+- [x] Official phone & WhatsApp number (`+91 8770283974` / `918770283974`), email (`parasenterprise@gmail.com`), and social links (`Instagram`, `Facebook`) added to `src/data/business.ts`
 - [ ] Confirm exact legal / trading business name and final logo approval
 - [ ] Confirm official street address, pincode, and verified Google Business Profile / Maps link
-- [ ] Confirm official phone number and WhatsApp Business number (`NEXT_PUBLIC_WHATSAPP_NUMBER`, international digits without `+`)
-- [ ] Confirm official email address (if used) and operating hours
+- [ ] Confirm official business operating hours and exact Instagram/Facebook profile URLs if specific handles are desired
 - [ ] Confirm actual stocked building material categories, brands, and delivery/service terms
 - [ ] Replace illustrative stock photography with verified outlet, yard, or site photos (if available)
 - [ ] Set `verifiedBusinessDetails: true`, `identityVerificationStatus: "verified"`, and `previewMode: false` in `src/data/business.ts`
