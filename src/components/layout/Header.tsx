@@ -125,7 +125,6 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                aria-label={`Open quote list (${quoteCount})`}
                 className={`inline-flex h-11 items-center gap-1.5 border px-3 text-xs font-bold ${
                   isTransparent
                     ? "border-white/25 bg-white/10 text-white"
@@ -133,6 +132,7 @@ export function Header() {
                 }`}
               >
                 <ClipboardList className="h-4 w-4 text-[#E87532]" aria-hidden="true" />
+                <span className="sr-only">Quote list items: </span>
                 <span>{quoteCount}</span>
               </button>
             )}

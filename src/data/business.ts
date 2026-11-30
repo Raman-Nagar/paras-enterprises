@@ -3,14 +3,18 @@ import type { BusinessConfig } from "@/types/business";
 /**
  * CENTRALIZED BUSINESS CONFIGURATION — PARAS ENTERPRISES
  * -----------------------------------------------------------------------------
- * IMPORTANT DATA VALIDATION RULES:
- * - Only the business name ("Paras Enterprises"), category ("Building Materials
- *   Supplier"), and provisional city association ("Indore, Madhya Pradesh")
- *   are assumed for this client preview.
- * - Do NOT populate phone, email, fullAddress, googleMapsUrl, businessHours,
- *   or socialLinks until verified directly with the business owner.
- * - Configure NEXT_PUBLIC_WHATSAPP_NUMBER (international digits only, no '+')
- *   in `.env.local` to activate live WhatsApp enquiry handoff.
+ * IDENTITY & VERIFICATION POLICY:
+ * - Only the business name ("PARAS ENTERPRISES"), category ("Building Materials
+ *   Supplier"), and provisional city reference ("Indore, Madhya Pradesh") are
+ *   assumed for this client preview.
+ * - Several similarly named listings exist in Indore (including a candidate
+ *   building-material listing in Tulsi Nagar / Nipania, a separate industrial
+ *   clay/chemicals business "Shri Paras Enterprises" in Old Palasia, and a
+ *   directory entry in Alok Nagar, Kanadia Road).
+ * - Until the owner confirms the exact profile, keep `verifiedBusinessDetails`
+ *   false, `identityVerificationStatus` as "pending_owner_confirmation",
+ *   `previewMode` true, and unverified contact fields null.
+ * - See VERIFICATION.md and README.md for the internal launch checklist.
  */
 
 const rawWhatsappEnv = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "";
@@ -19,10 +23,10 @@ export const businessConfig: BusinessConfig = {
   businessName: "PARAS ENTERPRISES",
   shortName: "PARAS",
   positioning: "Complete Building Material Solutions",
-  tagline: "Everything You Need to Build. All Under One Roof.",
-  secondaryTagline: "Your Construction Partner. From Foundation to Finish.",
+  tagline: "Your Construction Material Partner – From Foundation to Finishing.",
+  secondaryTagline: "Everything You Need to Build. All Under One Roof.",
   description:
-    "Discover quality-focused building material solutions, reliable sourcing, and a convenient way to enquire about materials for your next construction project in Indore.",
+    "Explore a comprehensive range of construction material categories designed to simplify product discovery and quotation requests for residential, commercial and infrastructure projects.",
   city: "Indore",
   state: "Madhya Pradesh",
   country: "India",
@@ -30,59 +34,19 @@ export const businessConfig: BusinessConfig = {
   // Unverified fields intentionally remain null until confirmed by the owner
   fullAddress: null,
   phone: null,
-  whatsappNumber: rawWhatsappEnv.length > 0 ? rawWhatsappEnv : null,
   email: null,
+  whatsappNumber: rawWhatsappEnv.length > 0 ? rawWhatsappEnv : null,
   googleMapsUrl: null,
   businessHours: null,
   socialLinks: [],
+
   verifiedBusinessDetails: false,
+  identityVerificationStatus: "pending_owner_confirmation",
+  previewMode: true,
 
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://paras-enterprises-preview.vercel.app",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    "https://paras-enterprises-preview.vercel.app",
   previewNotice:
-    "Preview concept for Paras Enterprises (Indore). Product range, brands, and contact details require owner verification prior to launch.",
-
-  verificationChecklist: [
-    {
-      id: "legal-name",
-      label: "Exact Legal & Display Business Name",
-      field: "businessName",
-      status: "pending",
-      notes: "Confirm exact registered trading name and avoid confusion with similarly named firms in Indore."
-    },
-    {
-      id: "address-maps",
-      label: "Full Postal Address & Google Business Profile URL",
-      field: "fullAddress / googleMapsUrl",
-      status: "pending",
-      notes: "Confirm exact street address, pincode, and verified Google Maps listing before enabling LocalBusiness schema."
-    },
-    {
-      id: "contact-channels",
-      label: "Official Phone, WhatsApp Number & Email",
-      field: "phone / whatsappNumber / email",
-      status: "pending",
-      notes: "Set NEXT_PUBLIC_WHATSAPP_NUMBER in international format without '+' (e.g. 9198XXXXXXXX)."
-    },
-    {
-      id: "hours",
-      label: "Business Operating Hours",
-      field: "businessHours",
-      status: "pending",
-      notes: "Confirm showroom/yard opening hours and Sunday/holiday schedule."
-    },
-    {
-      id: "inventory-brands",
-      label: "Actual Product Categories, Brands & Delivery Coverage",
-      field: "categories / brands",
-      status: "pending",
-      notes: "Verify which of the 10 provisional categories are supplied and add approved partner brand logos."
-    },
-    {
-      id: "media-reviews",
-      label: "Original Business Photographs & Customer Reviews",
-      field: "images / testimonials",
-      status: "pending",
-      notes: "Replace stock photography with authentic store, warehouse, or site photos and verified Google Reviews."
-    }
-  ]
+    "Illustrative Preview · Sample product categories and provisional Indore location reference. Business details awaiting owner confirmation."
 };

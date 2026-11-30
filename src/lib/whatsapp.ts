@@ -9,7 +9,6 @@ export function getValidatedWhatsAppNumber(): string | null {
   const raw = businessConfig.whatsappNumber?.trim() ?? "";
   if (!raw) return null;
   const digitsOnly = raw.replace(/\D/g, "");
-  // Must be pure digits (or only formatting around digits) and 10-15 digits long
   if (!/^\d{10,15}$/.test(digitsOnly)) {
     return null;
   }
@@ -29,9 +28,11 @@ export function buildWhatsAppUrl(message: string): string | null {
 export interface EnquiryPayload {
   fullName: string;
   phone: string;
-  materialCategory: string;
-  projectType: string;
+  email?: string;
+  productCategories: string[];
   requiredQuantity?: string;
+  projectType: string;
+  projectLocation: string;
   message: string;
 }
 
@@ -43,18 +44,26 @@ export function formatEnquiryMessage(
     `Hello ${businessConfig.businessName},`,
     `I would like to request a building material quotation.`,
     "",
-    `Name: ${payload.fullName}`,
-    `Phone: ${payload.phone}`,
-    `Primary Category: ${payload.materialCategory}`,
-    `Project Type: ${payload.projectType}`
+    `Full Name: ${payload.fullName}`,
+    `Phone Number: ${payload.phone}`
   ];
 
+  if (payload.email?.trim()) {
+    lines.push(`Email: ${payload.email.trim()}`);
+  }
+
+  lines.push(
+    `Product Categories: ${payload.productCategories.join(", ")}`,
+    `Project Type: ${payload.projectType}`,
+    `Project Location: ${payload.projectLocation}`
+  );
+
   if (payload.requiredQuantity?.trim()) {
-    lines.push(`Required Quantity: ${payload.requiredQuantity.trim()}`);
+    lines.push(`Quantity / Requirement: ${payload.requiredQuantity.trim()}`);
   }
 
   if (builderItems.length > 0) {
-    lines.push("", "Selected Material List:");
+    lines.push("", "Quote Builder Requirement List:");
     builderItems.forEach((item, index) => {
       const qtyPart = item.quantity.trim()
         ? `${item.quantity.trim()} ${item.unit || ""}`.trim()
@@ -65,7 +74,7 @@ export function formatEnquiryMessage(
   }
 
   if (payload.message?.trim()) {
-    lines.push("", `Project Notes: ${payload.message.trim()}`);
+    lines.push("", `Additional Message: ${payload.message.trim()}`);
   }
 
   return lines.join("\n");

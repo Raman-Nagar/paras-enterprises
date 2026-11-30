@@ -37,10 +37,10 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${category.title} — Building Materials`,
-    description: `${category.tagline} ${category.description}`,
+    title: category.seoTitle,
+    description: category.seoDescription,
     path: `/products/${category.slug}`,
-    keywords: [category.title, ...category.keywords, "Indore Building Materials"],
+    keywords: [category.title, ...category.keywords, "Construction Material Categories"],
     image: category.image
   });
 }
@@ -134,7 +134,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                   </h2>
                 </div>
                 <p className="mt-2 text-sm text-[#5C636B]">
-                  Representative material types commonly requested within this category.
+                  Product specifications for demonstration only — availability on request.
                 </p>
 
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">

@@ -24,15 +24,30 @@ export const enquiryFormSchema = z.object({
       },
       { message: "Please enter a valid 10 to 15 digit phone number." }
     ),
-  materialCategory: z
+  email: z
     .string()
     .trim()
-    .min(1, "Please select a material category."),
+    .refine(
+      (val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
+      { message: "Please enter a valid email address or leave it blank." }
+    ),
+  productCategories: z
+    .array(z.string())
+    .min(1, "Please select at least one product category."),
+  requiredQuantity: z
+    .string()
+    .trim()
+    .max(150, "Keep quantity summary under 150 characters.")
+    .optional(),
   projectType: z
     .string()
     .trim()
     .min(1, "Please select your project type."),
-  requiredQuantity: z.string().trim().max(120, "Keep quantity summary under 120 characters.").optional(),
+  projectLocation: z
+    .string()
+    .trim()
+    .min(2, "Please enter your project site locality or city.")
+    .max(140, "Location must be under 140 characters."),
   message: z
     .string()
     .trim()

@@ -2,11 +2,11 @@ import { Hero } from "@/components/sections/Hero";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProductCategories } from "@/components/sections/ProductCategories";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { FeaturedMaterials } from "@/components/sections/FeaturedMaterials";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { ApplicationsSection } from "@/components/sections/ApplicationsSection";
-import { BrandsSection } from "@/components/sections/BrandsSection";
-import { TrustGuidanceSection } from "@/components/sections/TrustGuidanceSection";
+import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
@@ -17,11 +17,11 @@ export default function HomePage() {
       <AboutSection />
       <ProductCategories />
       <SolutionsSection />
-      <WhyChooseUs />
       <FeaturedMaterials />
+      <WhyChooseUs />
       <ApplicationsSection />
-      <BrandsSection />
-      <TrustGuidanceSection />
+      <HowItWorksSection />
+      <FAQSection />
       <CTASection />
       <ContactSection />
     </>

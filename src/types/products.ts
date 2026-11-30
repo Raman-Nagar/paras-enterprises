@@ -15,6 +15,8 @@ export interface MaterialCategory {
   tagline: string;
   description: string;
   overview: string;
+  seoTitle: string;
+  seoDescription: string;
   image: string;
   imageAlt: string;
   keywords: string[];
@@ -34,7 +36,7 @@ export interface FeaturedMaterial {
   description: string;
   image: string;
   imageAlt: string;
-  verificationNote: string;
+  statusLabel: string;
 }
 
 export interface QuoteBuilderItem {

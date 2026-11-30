@@ -1,9 +1,8 @@
 import {
   ClipboardCheck,
-  Compass,
-  Headphones,
   Layers,
-  ShieldCheck
+  MessageSquare,
+  SlidersHorizontal
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -15,14 +14,12 @@ function renderIcon(iconName: ValueProposition["iconName"]) {
   switch (iconName) {
     case "layers":
       return <Layers className="h-5 w-5" aria-hidden="true" />;
-    case "shield":
-      return <ShieldCheck className="h-5 w-5" aria-hidden="true" />;
     case "clipboard":
       return <ClipboardCheck className="h-5 w-5" aria-hidden="true" />;
-    case "headphones":
-      return <Headphones className="h-5 w-5" aria-hidden="true" />;
-    case "compass":
-      return <Compass className="h-5 w-5" aria-hidden="true" />;
+    case "sliders":
+      return <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />;
+    case "message":
+      return <MessageSquare className="h-5 w-5" aria-hidden="true" />;
   }
 }
 
@@ -33,10 +30,10 @@ export function WhyChooseUs() {
         <SectionHeading
           eyebrow="Value Proposition"
           title="A Better Way to Source Building Materials."
-          description="Practical clarity replaces fragmented enquiries — helping homeowners, builders, and procurement teams move from requirement list to informed conversation."
+          description="Practical clarity replaces fragmented enquiries — helping homeowners, contractors, and procurement teams move from requirement list to informed conversation."
         />
 
-        <div className="mt-12 grid gap-px border border-[#E5E3DE] bg-[#E5E3DE] md:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-px border border-[#E5E3DE] bg-[#E5E3DE] md:grid-cols-2 lg:grid-cols-4">
           {valuePropositions.map((item, index) => (
             <Reveal key={item.number} delay={index * 0.05} className="flex bg-white">
               <article className="group relative flex w-full flex-col justify-between p-7 transition-colors duration-200 hover:bg-[#F7F6F2]/60">

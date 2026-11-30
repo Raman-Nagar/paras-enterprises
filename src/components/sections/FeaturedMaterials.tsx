@@ -39,9 +39,14 @@ export function FeaturedMaterials() {
                   />
 
                   <div className="relative z-10 p-7 sm:p-8">
-                    <span className="inline-block border border-white/20 bg-[#171B20]/80 px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-[#E87532] uppercase">
-                      {item.categoryLabel}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-block border border-white/20 bg-[#171B20]/85 px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-[#E87532] uppercase">
+                        {item.categoryLabel}
+                      </span>
+                      <span className="inline-block border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-white/85 uppercase">
+                        {item.statusLabel}
+                      </span>
+                    </div>
 
                     <h3 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight text-white">
                       {item.title}

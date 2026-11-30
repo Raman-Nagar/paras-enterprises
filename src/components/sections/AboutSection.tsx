@@ -54,11 +54,11 @@ export function AboutSection() {
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[#20252B]/85 sm:text-lg">
-              From essential construction materials to finishing requirements, discover a convenient destination for exploring building material solutions.
+              {businessConfig.description}
             </p>
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5C636B]">
-              Designed for homeowners, contractors, architects, and project buyers in {businessConfig.city}, Paras Enterprises brings structured category discovery and streamlined quotation enquiries together under one digital roof.
+              Designed for homeowners, contractors, architects, and project buyers — with a provisional {businessConfig.city}, {businessConfig.state} reference while official business profile details await owner confirmation.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[#E5E3DE] pt-7">

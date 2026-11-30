@@ -134,3 +134,33 @@ dialog.mobile-drawer::backdrop {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* Native <details> FAQ accordion styling */
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-details[open] .faq-chevron {
+  background-color: #e87532;
+  border-color: #e87532;
+  color: #171b20;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-chevron {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .faq-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .faq-details:not([open])::details-content {
+    block-size: 0;
+  }
+}

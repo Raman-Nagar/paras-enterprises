@@ -3,13 +3,9 @@ export interface SocialLink {
   href: string;
 }
 
-export interface VerificationChecklistItem {
-  id: string;
-  label: string;
-  field: string;
-  status: "pending" | "verified";
-  notes: string;
-}
+export type IdentityVerificationStatus =
+  | "pending_owner_confirmation"
+  | "verified";
 
 export interface BusinessConfig {
   businessName: string;
@@ -23,15 +19,16 @@ export interface BusinessConfig {
   country: string;
   fullAddress: string | null;
   phone: string | null;
-  whatsappNumber: string | null;
   email: string | null;
+  whatsappNumber: string | null;
   googleMapsUrl: string | null;
   businessHours: string | null;
   socialLinks: SocialLink[];
   verifiedBusinessDetails: boolean;
+  identityVerificationStatus: IdentityVerificationStatus;
+  previewMode: boolean;
   siteUrl: string;
   previewNotice: string;
-  verificationChecklist: VerificationChecklistItem[];
 }
 
 export interface NavigationItem {
@@ -51,7 +48,7 @@ export interface ValueProposition {
   number: string;
   title: string;
   description: string;
-  iconName: "layers" | "shield" | "clipboard" | "headphones" | "compass";
+  iconName: "layers" | "clipboard" | "sliders" | "message";
 }
 
 export interface ProjectApplication {
@@ -63,4 +60,16 @@ export interface ProjectApplication {
   image: string;
   imageAlt: string;
   typicalMaterials: string[];
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
 }

@@ -1,8 +1,8 @@
-# Paras Enterprises — Complete Building Material Solutions (Website Preview)
+# Paras Enterprises — Building Materials Website Preview
 
-A complete, responsive Next.js App Router website preview for **Paras Enterprises** (Indore, Madhya Pradesh, India), designed to showcase building material categories, support multi-category quotation requests, and provide a production-ready foundation for owner verification and Vercel deployment.
+A responsive Next.js 16 App Router client-preview website for **Paras Enterprises** (Indore, Madhya Pradesh, India), designed around structured building material discovery, multi-category quotation requests, and transparent preview-mode behavior until business details are confirmed by the owner.
 
-> **Important Verification Note:** All displayed material categories, material examples, and stock photography in this preview are **provisional and illustrative** and require business-owner confirmation prior to public launch. No unverified phone numbers, postal addresses, reviews, ratings, certifications, or partner brand logos are claimed.
+> **Identity & Content Policy:** All product categories, material examples, service descriptions, and stock visuals are illustrative preview content. Unverified contact details (`phone`, `email`, `fullAddress`, `googleMapsUrl`, `businessHours`, `socialLinks`) remain `null` in `src/data/business.ts` until verified with the owner. See [VERIFICATION.md](./VERIFICATION.md) for the internal disambiguation & launch checklist.
 
 ## Tech Stack
 
@@ -12,30 +12,30 @@ A complete, responsive Next.js App Router website preview for **Paras Enterprise
 - **Lucide React** icons
 - **React Hook Form** + **Zod** validation
 
-## Routes Included
+## Routes
 
-- `/` — Editorial Homepage (Hero, About, Searchable & Filterable Categories, Foundation-to-Finish Lifecycle, Value Propositions, Featured Showcase, Project Applications, Brands Availability, Guidance CTA, Banner CTA, Enquiry Form & Footer)
-- `/about` — Business Positioning, Complete-Solutions Approach & Pre-Launch Verification Checklist
-- `/products` — Full Material Category Directory with Keyword Search, Group Filters & Multi-Category Quote Builder
-- `/products/[slug]` — Dynamic Detail & Enquiry Pages for all 10 building material categories
-- `/services` — Foundation-to-Finish Construction Lifecycle & Buyer Workflows
-- `/contact` — Contact Details (verified-only), Validated Quotation Form & Quote Builder
-- `/privacy-policy` — Transparent Static-Preview Data Handling Policy
-- `/sitemap.xml` & `/robots.txt` — Generated via `src/app/sitemap.ts` and `src/app/robots.ts`
+- `/` — Editorial Homepage (Hero, Business Introduction, Searchable & Filterable Product Categories, Construction Lifecycle, Featured Materials, Why Choose Us, Project Applications, How It Works, FAQ Accordion, CTA Banner, Contact & Quotation Form, Footer)
+- `/about` — Company Overview, Positioning, Sourcing Approach, Enquiry Process & Provisional Location Overview
+- `/products` — Complete 10-Category Directory with Keyword Search, Group Filters & Multi-Category Quote Builder
+- `/products/[slug]` — Static Category Detail Pages for all 10 categories with SEO metadata, illustrative examples, use cases, and enquiry tools
+- `/services` — Proposed Enquiry & Quotation Services Overview + Construction Lifecycle + Quote Builder
+- `/contact` — Validated Quotation Request Form (Full Name, Phone, optional Email, Multi-Select Product Categories, Quantity, Project Type, Project Location, Message) + Quote Builder + Copyable Preview Summary / Conditional WhatsApp Handoff
+- `/privacy-policy` — Accurate static-preview data handling & browser storage disclosure
+- `/sitemap.xml` & `/robots.txt` — Generated dynamically from `NEXT_PUBLIC_SITE_URL`
 
-## Local Setup
+## Local Setup & Verification
 
 Requirements: **Node.js 20.9+** and **npm**.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build & Verification
+### Quality Checks & Production Build
 
 ```bash
 npx tsc --noEmit
@@ -46,34 +46,22 @@ npm run start
 
 ## Centralized Business Configuration
 
-Edit `src/data/business.ts` and `.env.local` to configure verified business details:
-
-- **`NEXT_PUBLIC_WHATSAPP_NUMBER`**: Set in `.env.local` using international digits only without `+` (e.g. `919876543210`). When omitted or invalid, WhatsApp handoff buttons safely remain hidden or disabled with an informative preview notice.
-- **`src/data/business.ts`**: Update `fullAddress`, `phone`, `email`, `googleMapsUrl`, `businessHours`, `socialLinks`, and set `verifiedBusinessDetails: true` once verified. Doing so also enables `LocalBusiness` JSON-LD structured data in `src/app/layout.tsx`.
-- **`src/data/categories.ts` & `src/data/products.ts`**: Update the 10 provisional categories, material examples, and featured selections after confirming stocked lines with the owner.
-
-## Business Information Verification Checklist
-
-Before launching to production, confirm the following with the business owner (avoiding confusion with similarly named businesses in Indore):
-
-- [ ] Exact legal / trading business name and final logo mark approval
-- [ ] Verified Google Business Profile URL & Google Maps listing
-- [ ] Full postal address and pincode in Indore, Madhya Pradesh
-- [ ] Official phone number, WhatsApp Business number (`NEXT_PUBLIC_WHATSAPP_NUMBER`), and email
-- [ ] Business operating hours
-- [ ] Confirmed building material categories, stocked brands, and delivery coverage
-- [ ] Original showroom, warehouse, or site photographs and verified customer reviews
+1. **Environment Variables (`.env.local` / Vercel):**
+   - `NEXT_PUBLIC_SITE_URL`: Set to your Vercel preview URL initially (e.g. `https://your-preview.vercel.app`), then update to the final custom domain.
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER`: Leave blank during preview. Once verified with the owner, enter international digits only without `+` (e.g. `919876543210`) to activate WhatsApp enquiry handoff.
+2. **Business Identity (`src/data/business.ts`):**
+   - Populate `fullAddress`, `phone`, `email`, `googleMapsUrl`, `businessHours`, and `socialLinks` only after owner confirmation.
+   - Flip `verifiedBusinessDetails: true`, `identityVerificationStatus: "verified"`, and `previewMode: false` to enable `LocalBusiness` JSON-LD structured data in `src/app/layout.tsx`.
+3. **Catalogue Data (`src/data/categories.ts` & `src/data/products.ts`):**
+   - Confirm which of the 10 sample categories and material examples apply to the business before launch.
 
 ## Image Sources & Licensing Notes
 
-All photography is stored locally under `public/images/` and `public/products/` and rendered via `next/image` with graceful error fallbacks (`src/components/ui/SafeImage.tsx`):
-
-- **Stock Photography (Unsplash & Pexels):** Used strictly as illustrative contextual photography for architectural structures, concrete, steel rebar, bricks, aggregates, plumbing, electrical cabling, tiles, paint tools, and hardware fasteners. None of these images represent Paras Enterprises' own premises, staff, inventory, or completed projects.
-- **Hero Visual (`public/images/hero-construction.jpg`):** Generated architectural concrete & rebar construction illustration for clean 16:9 hero framing with zero third-party signage or watermarks. Replace with verified client site photography prior to launch if desired.
+- Local photography under `public/images/` and `public/products/` uses curated Unsplash & Pexels stock assets (plus a generated architectural hero visual at `public/images/hero-construction.jpg`). None represent Paras Enterprises' actual premises, staff, or completed projects.
 
 ## Deploying to Vercel
 
-1. Push the repository to GitHub/GitLab/Bitbucket.
-2. Import the project in **Vercel**.
-3. Configure environment variables in Vercel Project Settings (`NEXT_PUBLIC_SITE_URL` and, once verified, `NEXT_PUBLIC_WHATSAPP_NUMBER`).
-4. Deploy with the default Next.js build command (`npm run build`).
+1. Push the repository (without `.env.local`, `.next`, or `node_modules`) to GitHub/GitLab/Bitbucket.
+2. Import the repository in **Vercel** (`Next.js` framework preset).
+3. Add `NEXT_PUBLIC_SITE_URL` in Vercel Environment Variables (and `NEXT_PUBLIC_WHATSAPP_NUMBER` only after owner verification).
+4. Deploy with `npm run build`.
